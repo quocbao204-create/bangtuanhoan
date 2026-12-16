@@ -2,6 +2,17 @@
 
 Ứng dụng web tĩnh tiếng Việt, hỗ trợ tra cứu 118 nguyên tố, lọc, so sánh, tính khối lượng mol và cân bằng phương trình. Mã giao diện, dữ liệu, biểu tượng SVG và hình vẽ Canvas nằm trong `index.html`. Ứng dụng dùng phông chữ của thiết bị, không cần máy chủ dữ liệu hay thư viện bên ngoài.
 
+## Quan sát 3D
+
+Chọn một nguyên tố rồi nhấn **Quan sát 3D**. Kéo để xoay, dùng con lăn hoặc hai ngón tay để thu phóng. Có thể chọn khung hình rồi dùng các phím mũi tên, +, − và Home. Nút tự xoay dừng khi kéo.
+
+- **Nguyên tử** hiển thị một đồng vị minh họa, hạt nhân và đám mây electron của nguyên tử trung hòa. Các chấm là vị trí lấy mẫu. Chọn một phân lớp để xem một orbital có số lượng tử từ bằng 0. Phân bố xuyên tâm dựa trên mô hình hiđrô, được chuẩn hóa riêng cho từng phân lớp. Hạt nhân được phóng đại để nhìn rõ. Cấu hình của nguyên tố từ 104 trở đi là dự đoán theo dữ liệu trong ứng dụng.
+- **Mẫu vật** mô phỏng chất rắn, khí hoặc lỏng ở khoảng 25 °C. Hình dạng và kích thước chỉ nhằm minh họa đặc điểm bề mặt. Không dựng mẫu vĩ mô cho At, Fr và các nguyên tố từ Es đến Og do giới hạn về lượng mẫu hoặc dữ liệu. Các nguyên tố này vẫn có mô hình nguyên tử.
+
+Dùng nút mở rộng ở góc trên bên phải khung hình để quan sát gần hơn. Trên thiết bị hỗ trợ WebGL 2, kéo **Hướng sáng** để xem phản xạ thay đổi trên mặt kim loại, tinh thể và lọ thủy tinh. Nút đặt lại đưa mẫu và đèn về góc ban đầu. Khi dừng xoay, ứng dụng tăng độ phân giải để xem chi tiết. Nếu trình duyệt không hỗ trợ WebGL 2, ứng dụng chuyển sang Canvas 2D với ánh sáng cố định và ít chi tiết bề mặt hơn. Cả hai cách đều dựng mẫu trên thiết bị và dùng được ngoại tuyến.
+
+Tham khảo [đồng vị của CIAAW](https://www.ciaaw.org/isotopic-abundances.htm), [orbital nguyên tử trên Chemistry LibreTexts](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Quantum_Mechanics/10%3A_Multi-electron_Atoms/Radial_and_Angular_Parts_of_Atomic_Orbitals) và [tính chất nguyên tố của Royal Society of Chemistry](https://periodic-table.rsc.org/).
+
 ## Triển khai gói ZIP
 
 Giải nén vào một thư mục riêng. Giữ nguyên các đường dẫn tương đối. Thư mục gốc chứa `index.html`, `manifest.json`, `sw.js` và `icons/`.

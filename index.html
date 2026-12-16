@@ -411,6 +411,79 @@ dialog{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-ri
 @media(display-mode:standalone),(display-mode:window-controls-overlay){
   #installBtn{display:none}
 }
+#open3d{display:inline-flex;margin:4px 5px;background:var(--tint);border-color:var(--border);color:var(--tone)}
+#open3d svg{color:inherit}
+#viewer{width:min(990px,96vw)}
+#viewer .nav{margin:0 0 0 auto}
+#viewer .tools{gap:10px}
+#viewer .tools strong{margin-right:auto}
+#viewer .tools .close{flex:none}
+.viewBody{display:grid;grid-template-columns:minmax(0,1fr) 306px}
+.viewStage{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 50% 45%,#183552,#0b1a31 52%,#060e1d 91%);color:#e6f1ff;position:relative}
+#scene{display:block;width:100%;height:clamp(330px,56dvh,540px);flex:1 0 auto;touch-action:none;cursor:grab;outline-offset:-3px}
+#scene:focus-visible{outline:2px solid #65deff}
+#scene:active{cursor:grabbing}
+.viewButtons,.modes{display:flex;align-items:center;justify-content:center;gap:6px}
+.viewButtons{padding:5px 6px 15px;flex-wrap:wrap}
+.viewButtons button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:38px;height:38px;border:1px solid #ffffff29;background:#142742;border-radius:10px;font-size:14px}
+.viewButtons button:hover,.viewButtons button[aria-pressed=true]{color:#71e4ff;border-color:#67dbff9e}
+.viewButtons svg{width:18px;height:18px}
+#spin{padding:0 11px;margin-right:5px}
+#zoomLabel{min-width:48px;text-align:center;font:14px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#noSpecimen{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:16px;color:#b6cbe3}
+#noSpecimen b{font-size:72px;color:#dcf6ff}
+.inspector{padding:20px;min-width:0;background:var(--layer)}
+.modes{padding:4px;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
+.modes button{color:var(--muted);font-size:15px;font-weight:600;flex:1;white-space:nowrap;min-height:38px;border-radius:8px}
+.modes button[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.inspector h3{margin:20px 0 7px;font-size:19px}
+.inspector p{margin:8px 0;line-height:1.55}
+.inspector dl{font-size:15px;margin:12px 0}
+.inspector dt{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.inspector dt i{height:10px;width:10px;border-radius:50%;background:var(--particle);box-shadow:0 0 8px color-mix(in srgb,var(--particle) 48%,transparent)}
+.inspector select{width:100%;margin:6px 0;font-size:16px;height:42px}
+.inspector label{display:block;font-size:14px;color:var(--muted)}
+#viewHint{border-top:1px solid var(--edge);padding-top:13px;margin-top:15px}
+#viewer .nav button{width:36px;padding:0}
+#viewer .nav svg{width:19px}
+#largeScene{position:absolute;top:10px;right:10px;background:#102039bf;border:1px solid #ffffff29;color:#deefff;width:36px;height:36px}
+#largeScene svg{width:18px;height:18px}
+#viewer.expanded{width:98vw;max-height:96dvh}
+#viewer.expanded .inspector{display:none}
+#viewer.expanded .viewBody{display:block}
+#viewer.expanded .viewStage{height:calc(95dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#viewer.expanded #scene{height:0;flex:1 1 0;min-height:0}
+#studioLight{margin-top:14px}
+#studioLight label{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+#studioLight svg{color:var(--accent);width:18px;height:18px}
+#studioLight output{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+#azimuth{display:block;accent-color:var(--accent);height:30px;margin:4px 0;cursor:pointer}
+#azimuth:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:720px) and (orientation:portrait), (max-width:560px){
+  .viewBody{display:flex;flex-direction:column}
+  .inspector{display:contents}
+  .modes{order:-1;margin:9px 12px}
+  #scene{height:clamp(215px,33dvh,390px);flex:none}
+  .viewButtons{padding:4px 4px 10px;gap:4px}
+  .viewButtons button{min-width:34px}
+  #spin{padding:0 7px;margin:0}
+  .inspector h3{margin:12px 0 5px}
+  .inspector dl{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:8px 0}
+  .inspector dl div{border:0;padding:2px 0;gap:5px;font-size:13px}
+  .inspector dt{max-width:none;gap:4px}
+  #atomReadout,#sampleReadout,#viewHint{margin-inline:14px}
+  #viewHint{margin:8px 14px 14px}
+  #viewer .tools{gap:5px;padding:9px}
+  #viewer .tools strong{font-size:15px}
+}
+@media(orientation:landscape) and (max-height:560px) and (min-width:561px){
+  .viewBody{grid-template-columns:minmax(0,1fr) min(40vw,290px)}
+  .viewStage,.inspector{height:calc(92dvh - 54px)}
+  .inspector{overflow:auto;padding:12px}
+  #viewer .tools{padding-block:8px}
+  #scene{height:0;flex:1 1 0;min-height:0}
+  .viewButtons{padding:3px 0 6px}
+}
 </style>
 </head>
 <body>
@@ -502,12 +575,65 @@ dialog{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-ri
       <p id="subtitle"></p><span class="badge"><i class="dot"></i><span id="category"></span></span>
       <div class="atom" role="img"></div>
       <p id="shells"></p>
+      <button id="open3d" class="action" aria-haspopup="dialog" aria-controls="viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10"/></svg>Quan sát 3D</button>
       <button id="motion"></button>
     </section>
     <section class="card" style="grid-area:info"><h2 class="heading"><span data-icon="info"></span>Thông tin cơ bản</h2><dl id="info"></dl></section>
     <section class="card" style="grid-area:physical"><h2 class="heading"><span data-icon="temp"></span>Tính chất vật lý</h2><dl id="physical"></dl></section>
     <section class="card" style="grid-area:chem"><h2 class="heading"><span data-icon="flask"></span>Tính chất hóa học</h2><dl id="chem"></dl></section>
     <section class="card" style="grid-area:story"><h2 class="heading"><span data-icon="history"></span>Lịch sử &amp; ứng dụng</h2><dl id="story"></dl><h3 id="useTitle"></h3><ul id="uses"></ul></section>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewTitle">
+  <div class="tools">
+    <strong id="viewTitle" aria-live="polite"></strong>
+    <div class="nav">
+      <button id="viewPrev" aria-label="Nguyên tố trước" data-icon="left"></button>
+      <button id="viewNext" aria-label="Nguyên tố tiếp theo" data-icon="right"></button>
+    </div>
+    <button class="icon close" data-icon="x" aria-label="Đóng mô hình 3D"></button>
+  </div>
+  <div class="viewBody">
+    <div class="viewStage">
+      <canvas id="scene" tabindex="0" aria-describedby="viewHint"></canvas>
+      <button id="largeScene" class="icon" data-icon="expand" title="Mở rộng mô hình" aria-label="Mở rộng mô hình" aria-pressed="false"></button>
+      <div id="noSpecimen" hidden><b></b>Chưa có mô hình mẫu vật vĩ mô</div>
+      <div class="viewButtons">
+        <button id="spin" aria-pressed="false"></button>
+        <button id="zoomOut" aria-label="Thu nhỏ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <span id="zoomLabel">100%</span>
+        <button id="zoomIn" aria-label="Phóng to"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button id="home3d" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+      </div>
+    </div>
+    <aside class="inspector">
+      <div class="modes" role="group" aria-label="Chọn mô hình 3D">
+        <button id="viewAtom" aria-pressed="true">Nguyên tử</button>
+        <button id="viewSample" aria-pressed="false">Mẫu vật</button>
+      </div>
+      <div id="atomReadout">
+        <h3 id="nuclide"></h3>
+        <dl>
+          <div><dt><i style="--particle:#ff756e"></i>Proton</dt><dd id="protons"></dd></div>
+          <div><dt><i style="--particle:#639aff"></i>Neutron</dt><dd id="neutrons"></dd></div>
+          <div><dt><i style="--particle:#36cfe9"></i>Electron</dt><dd id="electrons"></dd></div>
+        </dl>
+        <label for="layer3d">Vùng quan sát</label>
+        <select id="layer3d"></select>
+        <p id="cloudNote" class="fine"></p>
+        <p class="fine">Hạt nhân được phóng đại. Màu và kích thước chỉ dùng để minh họa.</p>
+      </div>
+      <div id="sampleReadout" hidden>
+        <h3 id="sampleTitle"></h3>
+        <p id="sampleText"></p>
+        <div id="studioLight" hidden>
+          <label for="azimuth"><span data-icon="sun"></span>Hướng sáng<output id="lightAngle" for="azimuth">0°</output></label>
+          <input id="azimuth" type="range" min="-135" max="135" step="1" value="0">
+        </div>
+        <p id="sampleNote" class="fine"></p>
+      </div>
+      <p id="viewHint" class="fine">Kéo để xoay. Cuộn chuột hoặc chụm hai ngón để thu phóng. Dùng phím mũi tên khi chọn mô hình.</p>
+    </aside>
   </div>
 </dialog>
 <dialog id="compare" aria-labelledby="compareTitle">
@@ -589,6 +715,7 @@ dialog{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-ri
     <p>Chọn <strong>So sánh</strong> trên thanh công cụ hoặc trong phần chi tiết để đối chiếu tối đa bốn nguyên tố. Chọn <strong>Khối lượng mol</strong> và nhập công thức để xem từng bước tính.</p>
     <p>Chọn <strong>Cân bằng PT</strong>, nhập hai vế như <strong>Fe + O2 = Fe2O3</strong> rồi nhấn Enter. Kết quả hiển thị hệ số nguyên tối giản và số nguyên tử của từng nguyên tố ở hai vế.</p>
     <p>Trình duyệt ghi nhớ giao diện, ngôn ngữ tên, cách tô màu, tùy chọn chuyển động và danh sách so sánh khi cho phép lưu dữ liệu.</p>
+    <p>Trong chi tiết nguyên tố, chọn <strong>Quan sát 3D</strong> để xem hạt nhân, đám mây electron hoặc mẫu vật. Các đồng vị minh họa dựa trên <a href="https://www.ciaaw.org/isotopic-abundances.htm" target="_blank" rel="noopener">CIAAW</a> và số khối đại diện trong bảng. Hình dạng mẫu vật được mô phỏng theo tính chất của nguyên tố ở khoảng 25 °C và áp suất khí quyển.</p>
     <p><strong>Quy ước bổ sung</strong><br>Hóa trị được ghi bằng số La Mã theo một số hợp chất thường gặp trong <a href="https://vndoc.com/hoa-tri-la-gi-cach-xac-dinh-hoa-tri-cua-mot-nguyen-to-276398" target="_blank" rel="noopener">bảng hóa trị phổ thông</a>. Số oxi hóa được ghi riêng với dấu khi khác 0. Bộ lọc nhóm dùng quy ước nhóm 3 gồm Sc, Y, La và Ac. Cách chia khối theo RSC xếp La và Ac vào khối d, Ce–Lu và Th–Lr vào khối f.</p>
     <p>Bán kính cộng hóa trị theo <a href="https://uspex-team.org/online_utilities/uspex_manual/appendix_radii.html" target="_blank" rel="noopener">Cordero và cộng sự (2008), bảng USPEX</a>, đổi sang pm. Dùng C lai hóa sp³ và dạng spin thấp cho Mn, Fe, Co. Giá trị phụ thuộc môi trường liên kết.</p>
     <p>Chọn một phân loại để làm nổi bật các nguyên tố cùng loại. Chọn lại hoặc nhấn <strong>Tất cả</strong> để bỏ lọc.</p>
@@ -1299,7 +1426,7 @@ function move(delta){
 $("#prev").onclick=()=>move(-1);
 $("#next").onclick=()=>move(1);
 $("#guide").onclick=()=>help.showModal();
-for(const dialog of [details,help,compare,calculator,balancer,$("#installGuide")]){
+for(const dialog of [details,help,compare,calculator,balancer,$("#installGuide"),$("#viewer")]){
   dialog.querySelector(".close").onclick=()=>dialog.close();
   dialog.onclick=event=>{
     if(event.target!==dialog) return;
@@ -1308,7 +1435,7 @@ for(const dialog of [details,help,compare,calculator,balancer,$("#installGuide")
   };
 }
 document.addEventListener("keydown",event=>{
-  if(event.altKey||event.metaKey||event.ctrlKey||help.open||compare.open||calculator.open||balancer.open||$("#installGuide").open||event.defaultPrevented) return;
+  if(event.altKey||event.metaKey||event.ctrlKey||help.open||compare.open||calculator.open||balancer.open||$("#installGuide").open||$("#viewer").open||event.defaultPrevented) return;
   if(details.open){
     if(event.key==="ArrowRight") move(1);
     if(event.key==="ArrowLeft") move(-1);
@@ -1732,6 +1859,1054 @@ setTheme(prefs.light===true);
   });
   setInterval(() => { if (!document.hidden) checkVersion(); }, 60 * 60 * 1000);
   checkVersion();
+})();
+</script>
+<script>
+"use strict";
+// Mô hình 3D tự chứa. Tọa độ trong không gian được chiếu phối cảnh lên Canvas.
+(() => {
+const viewer=$("#viewer"), canvas=$("#scene"), ctx=canvas.getContext("2d");
+const layer=$("#layer3d"), tau=2*Math.PI;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const {sin,cos,sqrt,abs,pow}=Math;
+function generator(seed) {
+  let value=seed;
+  return ()=>((value=Math.imul(1664525,value)+1013904223>>>0)/4294967296);
+}
+let element, mode="atom", model, yaw, pitch, zoom, spinning=false;
+let frame=0, last=0;
+const touches=new Map();
+
+// Một đồng vị cụ thể cho mỗi nguyên tố có nguyên tử khối trung bình.
+// Với số khối trong ngoặc vuông, dùng trực tiếp giá trị của bảng.
+const exampleMass=[
+  1,4,7,9,11,12,14,16,19,20, 23,24,27,28,31,32,35,40,39,40,
+  45,48,51,52,55,56,59,58,63,64, 69,74,75,80,79,84,85,88,89,90,
+  93,98,0,102,103,106,107,114,115,120, 121,130,127,132,133,138,139,140,141,142,
+  0,152,153,158,159,164,165,166,169,174, 175,180,181,184,187,192,193,195,197,202,
+  205,208,209,0,0,0,0,0,0,232, 231,238
+];
+const massNumber=e=>exampleMass[e.z-1] || Number(e.mass.slice(1,-1));
+function subshells(e) {
+  const core=e.config.match(/^\[([A-Z][a-z]?)\]/);
+  const inner=core ? subshells(bySymbol.get(core[1])) : [];
+  for (const [,n,s,num] of e.config.matchAll(/(\d)([spdf])(\d+)/g)) {
+    inner.push({n:+n,l:"spdf".indexOf(s),count:+num,name:n+s});
+  }
+  return inner;
+}
+
+// Mật độ xuyên tâm kiểu hiđrô với đa thức Laguerre liên kết.
+// Chuẩn hóa từng phân lớp riêng để so sánh hình dạng, không suy ra bán kính thật.
+const radialTables=new Map();
+function radialDistribution(n,l) {
+  const key=10*n+l;
+  if (radialTables.has(key)) return radialTables.get(key);
+  const cdf=[];
+  let total=0;
+  for(let i=0;i<1024;i++) {
+    const x=(i+.5)*(5*n+7)/1024, a=2*l+1;
+    let prev=0,poly=1;
+    for(let j=1;j<=n-l-1;j++) [prev,poly]=[poly,((2*j-1+a-x)*poly-(j-1+a)*prev)/j];
+    total+=Math.exp(-x)*pow(x,2*l+2)*poly*poly;
+    cdf.push(total);
+  }
+  const extent=cdf.findIndex(c=>c>total*.99);
+  const sample=random=>{
+    const u=random()*total*.998;
+    let low=0,high=cdf.length-1;
+    while(low<high) {
+      const mid=(low+high)>>1;
+      if(cdf[mid]<u) low=mid+1; else high=mid;
+    }
+    return (low+random())/extent;
+  };
+  radialTables.set(key,sample);
+  return sample;
+}
+function makeAtom(e,focus) {
+  const A=massNumber(e), random=generator(e.z*953);
+  // Xếp hạt gần nhau trong một khối cầu, giữ đúng số proton và neutron.
+  const sites=[];
+  for(let i=-6;i<=6;i++) for(let j=-6;j<=6;j++) for(let k=-6;k<=6;k++){
+    if((i+j+k)%2) continue;
+    const x=i+.18*random(),y=j+.18*random(),z=k+.18*random();
+    sites.push({x,y,z,d:x*x+y*y+z*z});
+  }
+  sites.sort((a,b)=>a.d-b.d);
+  sites.length=A;
+  const center=["x","y","z"].map(key=>sites.reduce((sum,s)=>sum+s[key],0)/A);
+  const radius=.725, scale=(focus==="core"? .80:.225)/(radius+Math.max(...sites.map(p=>Math.hypot(p.x-center[0],p.y-center[1],p.z-center[2]))));
+  const nucleus=sites.map((p,i)=>({
+    x:(p.x-center[0])*scale,y:(p.y-center[1])*scale,z:(p.z-center[2])*scale,r:radius*scale,
+    proton:Math.floor((i+1)*e.z/A)>Math.floor(i*e.z/A)
+  }));
+  const points=[];
+  if(focus!=="core") for(const sub of subshells(e)) {
+    const all=focus==="all";
+    if(!all && focus!==sub.name) continue;
+    const radial=radialDistribution(sub.n,sub.l);
+    const size=all ? .34+.65*sub.n/e.shells.length : 1;
+    const amount=all ? Math.round(12500*sub.count/e.z) : 14500;
+    for(let i=0;i<amount;i++){
+      // Vue d'ensemble moyennée sur les directions. Sinon, orbitale de m=0.
+      let u,f;
+      do {
+        u=random()*2-1;
+        f=all||sub.l===0 ? 1 : sub.l===1 ? u : sub.l===2 ? (3*u*u-1)/2 : (5*u*u*u-3*u)/2;
+      } while(random()>f*f);
+      const phi=random()*tau, r=radial(random)*size, planar=r*sqrt(1-u*u);
+      points.push(planar*cos(phi),u*r,planar*sin(phi));
+    }
+  }
+  return {nucleus,points:new Float32Array(points)};
+}
+function sphereSprite(colors) {
+  const sprite=document.createElement("canvas");
+  sprite.width=sprite.height=128;
+  const c=sprite.getContext("2d"),g=c.createRadialGradient(42,31,1,62,58,68);
+  [0,.17,.49,.83,1].forEach((pos,i)=>g.addColorStop(pos,colors[i]));
+  c.fillStyle=g;c.beginPath();c.arc(64,64,63,0,tau);c.fill();
+  return sprite;
+}
+const proton=sphereSprite(["#fff3e3","#ffa28a","#ff4c44","#9b1526","#ff7867"]);
+const neutron=sphereSprite(["#fafcff","#a3d4ff","#4789ff","#112e84","#6ba5ff"]);
+function rotation() {
+  const c=cos(yaw),s=sin(yaw),p=cos(pitch),q=sin(pitch);
+  return [c,0,s,s*q,p,-c*q,-s*p,q,c*p];
+}
+function atomFrame(m) {
+  const {width:w,height:h}=canvas,half=Math.min(w,h)*.444*zoom;
+  const {points,nucleus}=model, cx=w/2,cy=h/2;
+  ctx.clearRect(0,0,w,h);
+  const columns=[[],[],[],[]];
+  for(let i=0;i<points.length;i+=3){
+    const x=points[i],y=points[i+1],z=points[i+2];
+    const depth=x*m[6]+y*m[7]+z*m[8],s=half/(1-depth*.19);
+    const px=(x*m[0]+z*m[2])*s,py=(x*m[3]+y*m[4]+z*m[5])*s;
+    const nearCore=px*px+py*py<half*half*.047;
+    const group=columns[depth<-.24 ? 0 : nearCore||depth<0 ? 1 : depth<.24 ? 2 : 3];
+    group.push(cx+px,cy-py);
+  }
+  function cloud(index) {
+    const data=columns[index],size=clamp(half*.006,1.25,4)*(index===3?1.24:1);
+    ctx.fillStyle=["#449bff75","#54ccff80","#6bebff40","#a6f9ffbd"][index];
+    for(let i=0;i<data.length;i+=2) ctx.fillRect(data[i],data[i+1],size,size);
+  }
+  cloud(0); cloud(1);
+  const sorted=nucleus.map(({x,y,z,r,proton})=>{
+    const depth=m[6]*x+m[7]*y+m[8]*z,s=half/(1-depth*.19);
+    return {x:cx+(x*m[0]+z*m[2])*s,y:cy-(x*m[3]+y*m[4]+z*m[5])*s,depth,r:r*s,proton};
+  }).sort((a,b)=>a.depth-b.depth);
+  for(const b of sorted) ctx.drawImage(b.proton?proton:neutron,b.x-b.r,b.y-b.r,b.r*2,b.r*2);
+  cloud(2);cloud(3);
+}
+
+// Màu mô phỏng dưới ánh sáng trắng. Một mẫu chất rắn có thể có nhiều dạng thù hình.
+const looks={
+  B:["Bo kết tinh","Tinh thể sẫm màu, bề mặt có ánh kim.",0x514b4b,"crystal"],
+  C:["Than chì","Một dạng thù hình của cacbon, màu xám đen và có cấu trúc lớp.",0x515563,"layers"],
+  Si:["Silic tinh thể","Mảnh tinh thể xám xanh có ánh kim.",0x848ca0,"crystal"],
+  P:["Photpho đỏ","Dạng thù hình màu đỏ sẫm, bề mặt mờ.",0xaf3824,"matte"],
+  S:["Lưu huỳnh","Cụm tinh thể màu vàng đặc trưng.",0xffd92b,"crystal"],
+  Cu:["Đồng kim loại","Bề mặt đồng mới có màu đỏ cam và ánh kim.",0xe98955,"metal"],
+  Ge:["Gecmani","Mảnh tinh thể màu xám trắng có ánh kim.",0xa7afc1,"crystal"],
+  As:["Asen xám","Dạng tinh thể màu xám thép.",0x9599a4,"crystal"],
+  Se:["Selen xám","Dạng thù hình màu xám có ánh kim.",0x777787,"crystal"],
+  Br:["Brom lỏng","Chất lỏng màu đỏ nâu đậm. Hơi brom trong lọ cũng có màu.",0x8e2611,"fluid"],
+  Ag:["Bạc kim loại","Bạc mới có bề mặt sáng trắng và phản xạ ánh sáng mạnh.",0xeeeae3,"metal"],
+  Te:["Telua","Chất rắn có ánh bạc, giòn.",0xb1b6bf,"crystal"],
+  I:["Iốt tinh thể","Tinh thể xám đen ánh tím. Hơi iốt có màu tím.",0x514567,"crystal"],
+  Cs:["Xêzi","Kim loại mềm có ánh vàng nhạt.",0xead295,"metal"],
+  Au:["Vàng kim loại","Mẫu vàng có màu vàng ấm, phản xạ mạnh ánh sáng.",0xffbb38,"metal"],
+  Hg:["Thủy ngân","Kim loại lỏng có bề mặt phản chiếu màu trắng bạc.",0xcfd6e1,"fluid"],
+  Bi:["Tinh thể bitmut","Lớp oxit mỏng trên các bậc tinh thể tạo màu óng ánh khi nhìn từ các góc khác nhau. Bản thân kim loại có màu trắng bạc phớt hồng.",0xd5bbba,"crystal"]
+};
+function appearance(e) {
+  if(e.z>=99 || [85,87].includes(e.z)) return null;
+  if(e.phase==="Khí"){
+    const color=e.symbol==="Cl" ? "vàng lục" : e.symbol==="F" ? "vàng nhạt" : "không màu";
+    return ["Khí "+color,"Ở 25 °C, "+e.vi.toLowerCase()+" là chất khí "+color+". Lọ và vạch chia giúp định vị vùng chứa khí.",
+      e.symbol==="Cl"?0xc8dc46:e.symbol==="F"?0xfeea78:0xd9efff,"gas"];
+  }
+  if (looks[e.symbol]) return looks[e.symbol];
+  const dark=["Fe","W","Mo","Cr","Mn","Co","V","Nb","Ta","Ti","Zr","U","Pb","Os"].includes(e.symbol);
+  const color=dark?0x919ba8:0xc8cdd3;
+  return [e.vi+" kim loại","Mô phỏng bề mặt kim loại "+(dark?"xám":"ánh bạc")+" dưới ánh sáng trắng. Độ bóng phụ thuộc vào bề mặt và mức độ oxi hóa.",color,"metal"];
+}
+
+// Tạo lưới tam giác trong hệ trục XYZ. Tính pháp tuyến tại từng đỉnh để ánh sáng
+// thay đổi theo góc quan sát. Mỗi lưới có thể có độ bóng và độ trong suốt riêng.
+function specimen(e,look) {
+  const meshes=[],seed=generator(171*e.z);
+  const [, ,base,kind]=look;
+  function mesh(cols,rows,position,color,shine,alpha=1,part="solid") {
+    const stride=cols+1,count=stride*(rows+1);
+    const points=new Float32Array(count*3),normals=new Float32Array(count*3);
+    const tint=new Float32Array(count),faces=[];
+    for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+      const k=j*stride+i;
+      const [x,y,z,value=1]=position(i/cols,j/rows,j);
+      points.set([x,y,z],k*3);tint[k]=value;
+      if(i<cols && j<rows)faces.push(k,k+1,k+stride,k+stride,k+1,k+stride+1);
+    }
+    for(let f=0;f<faces.length;f+=3) {
+      const a=3*faces[f],b=3*faces[f+1],c=3*faces[f+2];
+      const x=points[b]-points[a],y=points[b+1]-points[a+1],z=points[b+2]-points[a+2];
+      const u=points[c]-points[a],v=points[c+1]-points[a+1],w=points[c+2]-points[a+2];
+      for(const d of [a,b,c]){
+        normals[d]+=y*w-z*v;normals[d+1]+=z*u-x*w;normals[d+2]+=x*v-y*u;
+      }
+    }
+    for(let j=0;j<=rows;j++) for(let c=0;c<3;c++){
+      const i=j*stride*3+c;
+      normals[i]=normals[i+cols*3]=normals[i]+normals[i+cols*3];
+    }
+    for(let k=0;k<normals.length;k+=3){
+      const length=Math.hypot(normals[k],normals[k+1],normals[k+2])||1;
+      for(let i=0;i<3;i++) normals[k+i]/=length;
+    }
+    meshes.push({points,normals,faces:new Uint32Array(faces),tint,shine,alpha,part,
+      rgb:[color>>16,color>>8&255,color&255]});
+  }
+  // Dựng khối tròn xoay từ biên dạng thật, tách các lớp kính, dung dịch và nắp.
+  const isBottle=kind==="gas"||kind==="fluid";
+  const isDisk=["Ni","Pd","Pt","Cr","Co","Ti","W","Zr","Mo","Ta","Nb","Ir","V"].includes(e.symbol);
+  const isBar=["Al","Ag","Sn","Fe","Pb","Mg","Zn","In","Cd","Rh","Ga"].includes(e.symbol);
+  function lathe(profile,color,shine,alpha=1,ridges=0,part="solid") {
+    mesh(ridges?384:160,profile.length-1,(u,v,j)=>{
+      const [r,y]=profile[j],a=u*tau;
+      const delta=ridges?cos(a*64):0;
+      return [(r+delta*ridges)*sin(a),y,(r+delta*ridges)*cos(a),1+.1*delta];
+    },color,shine,alpha,part);
+  }
+  if(isBottle) {
+    const mercury=e.symbol==="Hg", bromine=e.symbol==="Br";
+    lathe([[0,.621],[.22,.621],[.24,.63],[.24,.645],[.238,.65],[.24,.656],[.24,.682],[.22,.685]],0xa0aaba,.9);
+    lathe([[0,.68],[.224,.68],[.235,.684],[.24,.694],[.24,.706],[.24,.835],[.237,.848],[.228,.855],[.205,.856],[.20,.851],[0,.851]],0x929eae,.75,1,.0028);
+    lathe([[.20,.578],[.219,.591],[.218,.608],[.202,.614]],0x313942,.32);
+    if(kind==="fluid"){
+      const height=mercury?-.195:-.12;
+      lathe([[0,-.78],[.305,-.78],[.34,-.775],[.36,-.754],[.364,-.72],[.364,height-.05],
+        [.364,height+(mercury?-.019:.029)],[.359,height+(mercury?-.008:.009)],[.34,height],[.309,height],[0,height]],
+        base,mercury?1:.55,1,0,"liquid");
+    }
+    const glass=[[0,-.848],[.264,-.848],[.313,-.865],[.34,-.865],[.364,-.86],[.381,-.848],
+      [.39,-.83],[.394,-.805],[.394,-.774],[.393,-.75],[.393,.263],[.391,.298],[.383,.327],
+      [.37,.352],[.346,.376],[.31,.399],[.248,.431],[.221,.45],[.205,.47],[.198,.49],
+      [.197,.525],[.197,.54],[.213,.548],[.217,.557],[.217,.57],[.21,.58],[.197,.585],[.197,.67],[0,.67]];
+    lathe(glass,bromine?0xb14d1d:mercury?0xdbedff:base,.9,kind==="gas"&&(e.z===9||e.z===17)? .49:bromine? .38:.105);
+    lathe([[.31,-.792],[.352,-.79],[.375,-.771],[.378,-.751],[.376,-.742]],0xb9dae9,.82,.27);
+    // Vạch chia nằm trên mặt kính, không quay theo hướng nhìn.
+    for(let j=0;j<=18;j++){
+      mesh(10,1,(u,v)=>{
+        const angle=(u-.5)*(j%3===0? .45:.23)+1.02;
+        return [.395*sin(angle),-.66+j*.048+.0055*v,.395*cos(angle)];
+      },0xe5edf2,.12,1,"mark");
+    }
+  } else if(isDisk) {
+    // Phôi tròn tiện đồng tâm, có gờ vát và hai rãnh ở sườn.
+    const h=.176+.118*seed(),r=.865;
+    lathe([[0,-h],[r-.05,-h],[r-.034,-h],[r-.01,-h+.018],[r,-h+.03],[r,-h+.05],
+      [r,-.045],[r-.008,-.037],[r-.008,-.027],[r,-.019],[r,.019],[r-.008,.027],[r-.008,.037],
+      [r,.045],[r,h-.05],[r,h-.03],[r-.01,h-.018],[r-.034,h],[r-.056,h],[r-.072,h],
+      [r-.076,h-.006],[r-.084,h-.006],[r-.088,h],[r-.094,h],[r-.13,h],[.02,h],[0,h]],base,.78);
+  } else if(isBar) {
+    // Thỏi kim loại có góc tròn, mép vát và mặt trên phẳng để khắc ký hiệu.
+    const L=.855,D=.48+seed()*.055,H=.26+seed()*.068;
+    const rings=[[.10,-H],[.95,-H],[.975,-H],[.995,-H+.014],[1,-H+.035],[.998,-H+.05],
+      [.94,H-.062],[.935,H-.045],[.899,H-.01],[.88,H],[.864,H],[.80,H],[.09,H],[0,H]];
+    mesh(208,rings.length-1,(u,v,j)=>{
+      const [r,y]=rings[j],a=tau*u,x=sin(a),z=cos(a);
+      const s=r*pow(pow(abs(x),14)+pow(abs(z),14),-1/14);
+      return [L*s*x,y,D*s*z];
+    },base,.76);
+    lathe([[0,-H],[.15,-H],[.15,-H+.02]],base,.72);
+  } else if(e.symbol==="Bi") {
+    // Tinh thể bitmut dạng phễu với các bậc vuông thu nhỏ dần.
+    function terrace(x,y,z,side,height,turn,lean,count) {
+      const wall=[[0,-.62],[.72,-.62],[.76,-.61]];
+      for(let j=0;j<7;j++){
+        const edge=.79+j*.035,level=-.6+j*.167;
+        wall.push([edge,level],[edge,level+.145],[edge+.006,level+.164]);
+      }
+      wall.push([1,.588],[.991,.6]);
+      for(let j=0;j<count;j++) {
+        const radius=1-.91*(j+1)/count,top=.6-j*.84/count;
+        wall.push([radius+.011,top],[radius,top-.009],[radius,top-.84/count+.008],[radius-.009,top-.84/count]);
+      }
+      wall.push([0,-.25]);
+      mesh(92,wall.length-1,(u,v,j)=>{
+        const [r,t]=wall[j],a=u*tau,p=sin(a),q=cos(a);
+        const s=side*r/Math.max(abs(p),abs(q)),dx=p*s,dy=height*t,dz=q*s*.86;
+        const X=cos(turn)*dx+sin(turn)*dz,Z=-sin(turn)*dx+cos(turn)*dz;
+        return [x+X*cos(lean)-dy*sin(lean),y+dy*cos(lean)+X*sin(lean),z+Z,.95+.04*cos(j)];
+      },0xc8b5b4,.84);
+    }
+    terrace(-.12,.17,-.07,.51,.71,.16,.22,11);
+    terrace(.37,-.03,.25,.35,.55,.10,-.32,8);
+    terrace(-.39,-.21,.34,.28,.52,.21,.86,6);
+    terrace(.15,-.30,-.29,.41,.69,.12,-.35,9);
+    terrace(.49,-.25,-.21,.25,.49,.22,-1.26,6);
+    terrace(-.08,-.35,.42,.30,.48,.22,-.42,7);
+    terrace(-.47,-.29,-.23,.26,.56,.06,1.24,6);
+    terrace(-.32,.02,.39,.18,.37,.2,.17,5);
+    terrace(.21,.09,-.36,.32,.49,.18,.45,6);
+  } else if(kind==="crystal"){
+    const sulfur=e.symbol==="S", iodine=e.symbol==="I";
+    // Facettes planes, arêtes étroites et inclusions de tailles différentes.
+    const pieces=sulfur ? [[-.08,.11,-.01,.41,.82,.24,.28],[-.49,-.06,.05,.32,.52,.88,.1],[.38,.02,-.16,.34,.71,-.79,-.27],
+      [.17,-.17,.35,.28,.53,-.48,.44],[-.31,-.24,-.35,.29,.55,.61,-.29],[-.42,-.23,.36,.21,.4,.72,.48]] :
+      [[-.1,.04,-.05,.62,.78,.65,.22],[.34,-.21,.14,.44,.58,-.92,.34],[-.38,-.28,.25,.43,.51,1.23,-.45]];
+    for(let n=0;n<(sulfur?54:iodine?57:34);n++){
+      const theta=seed()*tau,R=.35+seed()*.29;
+      pieces.push([R*cos(theta),-.19-seed()*.24,R*sin(theta),.068+seed()*.16,.13+seed()*.25,seed()*2-1,seed()*2-1]);
+    }
+    for (const [cx,cy,cz,rad,h,angle,tilt] of pieces){
+      const turn=seed()*tau,edges=sulfur?4:4+Math.floor(seed()*3);
+      const fat=iodine? .25:.69+seed()*.26;
+      const levels=sulfur ? [[-1,0],[-.28,.91],[-.21,1],[.13,.98],[.94,.09],[1,0]]
+        : [[-.9,0],[-.64,.87],[-.39,.96],[.39,1],[.63+seed()*.36,.86],[1,0]];
+      const corners=Array.from({length:edges},(_,i)=>[turn-tau*i/edges, .76+seed()*.41,seed()-.5]);
+      const vertices=levels.map(([y,r])=>corners.map(([a,ratio,shift])=>{
+        const rx=cos(a)*r*rad*ratio,ry=(y+.21*shift*r)*h,rz=sin(a)*r*rad*fat;
+        const Y=ry*cos(tilt)-rz*sin(tilt);
+        return [cx+rx*cos(angle)-Y*sin(angle),cy+Y*cos(angle)+rx*sin(angle),cz+rz*cos(tilt)+ry*sin(tilt)];
+      }));
+      for(let j=0;j<levels.length-1;j++)for(let i=0;i<edges;i++){
+        const value=.85+seed()*.18;
+        mesh(1,1,(u,v)=>[...vertices[j+v][(i+u)%edges],value],base,sulfur? .28:.7);
+      }
+    }
+  } else {
+    // Tạo bề mặt gồ ghề bằng cách cộng độ nhám ở nhiều kích thước.
+    const grid=Float32Array.from({length:32768},()=>2*seed()-1);
+    const mix=(a,b,t)=>a+(b-a)*t;
+    function noise3d(x,y,z){
+      const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);
+      const a=x-i,b=y-j,c=z-k;
+      const cell=(u,v,w)=>grid[(u&31)+((v&31)<<5)+((w&31)<<10)];
+      const line=(v,w)=>mix(cell(i,v,w),cell(i+1,v,w),a);
+      return mix(mix(line(j,k),line(j+1,k),b),mix(line(j,k+1),line(j+1,k+1),b),c);
+    }
+    const layers=kind==="layers",gold=e.symbol==="Au",copper=e.symbol==="Cu";
+    function nugget(cx,cy,cz,size,stretch,quality) {
+      const shift=seed()*12,round=gold?2.65:layers?6:3.7;
+      mesh(quality,Math.floor(quality*.55),(u,v)=>{
+        const a=tau*u,b=Math.PI*(v-.5),x=sin(a)*cos(b),y=sin(b),z=cos(a)*cos(b);
+        const shape=pow(pow(abs(x),round)+pow(abs(y),round)+pow(abs(z),round),-1/round);
+        const oct=f=>noise3d(x*f+shift,y*f,z*f);
+        const grain=oct(2)+.53*oct(4.7)+.28*oct(9.6)+.135*oct(21)+.064*oct(45)+.027*oct(90);
+        const dent=layers?0:Math.max(0,oct(6.3)-.32);
+        const r=size*shape*(.82+grain*(layers? .041:.193)-dent*.23);
+        const seam=layers?sin(y*r*91+2*x+noise3d(x*3,.1,z*3)):0;
+        return [cx+r*x*(1+.035*seam),cy+r*y*stretch,cz+r*z*(layers? .68:.78),
+          .87+.16*grain+.14*seam+.09*seed()-.34*dent];
+      },base,kind==="matte"? .06:layers? .42:.77);
+    }
+    if(gold||copper){
+      nugget(-.05,-.045,0,.762,.80,216);
+      const n=gold?13:18;
+      for(let i=0;i<n;i++){
+        const t=tau*i/n,r=.41+seed()*.23;
+        nugget(r*cos(t),r*sin(t)*.85,(seed()-.5)*.55,.21+seed()*.17,.71+seed()*.5,48);
+      }
+    }else nugget(0,0,0,1,layers? .50:.76,208);
+  }
+  const surface=isBottle?"bottle":isDisk?"disk":isBar?"bar":e.symbol==="Bi"?"oxide":kind;
+  return {meshes,surface,symbol:e.symbol,z:e.z};
+}
+
+// Kết xuất theo điểm ảnh trên GPU. Canvas 2D hiện có vẫn dùng cho nguyên tử và dự phòng.
+function createStudio(){
+  const target=document.createElement("canvas");
+  const gl=target.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});
+  if(!gl)return null;
+  target.addEventListener("webglcontextlost",event=>{event.preventDefault();studio=null;requestDraw()});
+  target.addEventListener("webglcontextrestored",()=>{studio=undefined;requestDraw()});
+  const vertex=`#version 300 es
+layout(location=0) in vec3 point;
+layout(location=1) in vec3 normal;
+layout(location=2) in float tint;
+uniform mat3 rotation,lamps;
+uniform vec2 size;
+uniform bool lightPass;
+out vec3 position,local,normalView,normalLocal,lightCoord;
+out float grain;
+
+void main(){
+  local=point;
+  position=rotation*point;
+  normalView=rotation*normal;
+  normalLocal=normal;
+  grain=tint;
+  vec3 L=lamps*normalize(vec3(-.56,.8,.39)),B=normalize(cross(vec3(0,1,0),L));
+  vec3 clip=vec3(dot(position,B),dot(position,cross(L,B)),-dot(position,L))*.67;
+  lightCoord=clip*.5+.5;
+  gl_Position=lightPass ? vec4(clip,1.) : vec4(position.xy*size,-position.z*.32,1.-position.z*.17);
+}`;
+  const fragment=`#version 300 es
+precision highp float;
+precision highp sampler3D;
+precision highp sampler2DShadow;
+in vec3 position,local,normalView,normalLocal,lightCoord;
+in float grain;
+out vec4 frag;
+uniform sampler3D stone;
+uniform sampler2D stamp;
+uniform sampler2DShadow shadows;
+uniform sampler2D sceneDepth;
+uniform mat3 rotation,lamps;
+uniform vec3 base;
+uniform int finish,atomic;
+uniform float exposure;
+uniform vec2 viewport,size;
+
+float sat(float f){return clamp(f,0.,1.);}
+float sq(float f){return f*f;}
+vec3 noiseAt(vec3 p,float k){return texture(stone,p*k/64.).rgb-.5;}
+float softbox(vec2 p,vec2 halfSize,float blur){
+  vec2 d=abs(p)-halfSize;
+  float edge=min(max(d.x,d.y),0.)+length(max(d,0.));
+  return 1.-smoothstep(-blur,blur,edge);
+}
+// Đèn studio giữ hướng cố định trong khi mẫu xoay.
+vec3 studio(vec3 d,float r) {
+  d=transpose(lamps)*d;
+  vec3 c=mix(vec3(.044,.055,.071),vec3(.37,.44,.54),smoothstep(.02-r,.93,d.y));
+  c+=vec3(.16,.16,.18)*(1.-smoothstep(-.42,.04+r,d.y));
+  c+=vec3(.20,.22,.24)*smoothstep(.5,.9,-d.z);
+  float blur=.009+r*r*1.27;
+  vec2 behind=vec2(d.x,d.y);
+  float key=softbox(behind-vec2(-.6,.28),vec2(.143,.58),blur);
+  float strip=softbox(behind-vec2(.73,.16),vec2(.063,.59),blur*.8);
+  float fill=softbox(behind-vec2(.19,.83),vec2(.56,.118),blur);
+  float window=softbox(vec2(d.z,d.y)-vec2(-.48,.11),vec2(.22,.66),blur);
+  float top=exp(-sq((d.y+.5)/(.05+.44*r)));
+  c+=vec3(3.55,3.45,3.2)*key*(1.-.55*r);
+  c+=vec3(4.2,4.8,5.5)*strip*(1.-r);
+  c+=vec3(2.8,2.88,3.1)*fill*(1.-.64*r);
+  c+=vec3(1.33,1.63,2.)*window*(1.-r);
+  c+=vec3(.14,.16,.21)*top;
+  return c;
+}
+float visibility(float ndl){
+  float depth=lightCoord.z-.0016-.003*(1.-ndl);
+  float a=0.;
+  for(int i=0;i<12;i++){
+    float t=float(i)*2.39996;
+    vec2 uv=lightCoord.xy+vec2(cos(t),sin(t))*(sqrt(float(i))*.00164);
+    a+=texture(shadows,vec3(uv,depth));
+  }
+  return a/12.;
+}
+// Đo độ che khuất bằng khoảng cách đến bề mặt thật xung quanh điểm đang tô.
+float occlusion(vec3 n){
+  vec2 uv=gl_FragCoord.xy/viewport;
+  float jitter=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583))));
+  float blocked=0.;
+  for(int i=0;i<20;i++){
+    float t=(float(i)+jitter)/20.,angle=float(i)*2.4+jitter*6.283;
+    vec2 sampleUV=uv+vec2(sin(angle),cos(angle))*(.004+.125*t*t)*size;
+    float depth=texture(sceneDepth,sampleUV).r*2.-1.;
+    float z=depth/(.17*depth-.32);
+    vec3 delta=vec3((2.*sampleUV-1.)*(1.-.17*z)/size,z)-position;
+    float dist=length(delta);
+    blocked+=sat((dot(delta,n)-.0017)/max(.0001,dist)-.058)*(1.-smoothstep(.08,.47,dist));
+  }
+  return max(.18,1.-blocked*.112);
+}
+vec3 film(vec3 x){
+  x=max(vec3(0.),x*exposure);
+  return pow(clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.),vec3(.4545));
+}
+float engraving(vec2 uv){
+  vec2 pad=abs(uv-.5);
+  if(max(pad.x,pad.y)>.499)return 0.;
+  return texture(stamp,uv).a;
+}
+vec3 bump(vec3 n,float height){
+  vec3 dx=dFdx(position),dy=dFdy(position);
+  vec3 ax=cross(dy,n),ay=cross(n,dx);
+  float det=dot(dx,ax);
+  return normalize(max(.00000001,abs(det))*n-sign(det)*(ax*dFdx(height)+ay*dFdy(height)));
+}
+void main(){
+  vec3 V=normalize(vec3(0.,0.,5.88235)-position);
+  vec3 N=normalize(normalView);
+  if(!gl_FrontFacing)N=-N;
+  vec3 L=lamps*normalize(vec3(-.56,.80,.39));
+  vec3 p=local+float(atomic)*.271;
+  vec3 n0=noiseAt(p,4.),n1=noiseAt(p,14.),n2=noiseAt(p,58.);
+  vec3 n3=noiseAt(p,177.),n4=noiseAt(p,466.);
+  vec3 m=normalize(normalLocal);
+  float height=0.,rough=.37,surface=1.,incision=0.,opaque=1.;
+  vec3 pigment=pow(base,vec3(2.2)), metal=pigment;
+  float micro=n3.r+.56*n4.r;
+  float clouds=n0.x+.65*n1.x+.3*n2.x+.16*n3.x;
+  vec3 color;
+  // Các lớp kính, dung dịch và nắp dùng cùng hệ ánh sáng với mẫu rắn.
+  if(finish==8){
+    float face=sat(dot(N,V)),edge=pow(1.-face,3.);
+    vec3 R=reflect(-V,N);
+    vec3 reflection=studio(R,.075);
+    float high=max(reflection.r,reflection.b);
+    float rim=pow(1.-face,1.8);
+    float bands=exp(-sq((local.y+.788)*120.))+exp(-sq((local.y-.302)*143.));
+    float internal=exp(-sq((face-.34)*16.))+.32*bands;
+    float frost=engraving(vec2(atan(local.x,local.z)*.64+.5,(.128-local.y)*2.27+.5));
+    vec3 glass=vec3(.17,.28,.36);
+    float density=.022;
+    if(atomic==17 || atomic==9 || atomic==35){
+      density=atomic==17 ? .43 : atomic==9 ? .20 : .48;
+      glass=pigment*(.43+.17*N.y+.15*face);
+    }
+    float soft=.42+.46*smoothstep(-.72,.58,local.y);
+    float vert=abs(R.x+.81);
+    float stripe=exp(-sq(vert*42.))*.42+exp(-sq((R.x-.91)*68.))*.65;
+    float alpha=sat(.025+density*face+.64*rim+.33*internal+.069*high*soft+.55*stripe);
+    color=glass*.38+reflection*(.094*soft+.48*edge)+vec3(.26,.42,.58)*internal+vec3(stripe);
+    if(gl_FrontFacing){
+      color=mix(color,vec3(.95,1.04,1.20),frost*.96);
+      alpha=mix(alpha,.94,frost);
+    }else alpha*=.34;
+    frag=vec4(film(color),alpha);
+    return;
+  }
+  if(finish==9){
+    vec3 R=reflect(-V,N);
+    vec3 reflection=studio(R,.065);
+    if(atomic==80){
+      color=reflection*vec3(.71,.77,.86)*(.7+.34*cos(6.*local.y));
+      color+=vec3(.56,.57,.61)*exp(-sq((R.y+.14)*17.));
+      color*=.75+.35*cos(R.x*7.+R.y*2.);
+    }else{
+      float thickness=sat(.72-local.y*.92-abs(N.x)*.42);
+      color=mix(vec3(.68,.050,.005),vec3(.046,.002,.0006),thickness);
+      color+=reflection*(.025+.48*pow(1.-sat(dot(N,V)),4.));
+    }
+    frag=vec4(film(color),1.);
+    return;
+  }
+  if(finish==10){frag=vec4(.89,.92,.96,.83);return;}
+  if(finish==1 || finish==11 || finish==7){
+    // Vân tiện và vết xước gắn với bề mặt mẫu.
+    vec2 uv=finish==11 ? vec2(length(local.xz),local.y) : vec2(local.z,local.y);
+    float along=finish==11 ? uv.x : uv.x*.76+uv.y;
+    float lines=noiseAt(vec3(along,p.x*.012,p.z*.012),390.).g;
+    float fine=noiseAt(vec3(along,p.x*.003,p.z*.003),790.).g;
+    float groove=lines+.56*fine;
+    float scratches=smoothstep(.31,.47,noiseAt(vec3(p.y*.21,p.z*.7,p.x*.021),360.).b);
+    height=.00044*groove+.00019*micro+.00035*n1.x-.00053*scratches;
+    surface=.90+groove*.29+.12*clouds-.17*scratches;
+    rough=(finish==7 ? .33:.39)+.13*groove+.062*n1.y;
+    if(finish!=7){
+      vec2 scale=finish==11 ? vec2(.80,.80) : vec2(.95,1.23);
+      vec2 mark=local.xz*scale+.5;
+      incision=engraving(mark)*smoothstep(.89,.97,m.y);
+      height-=.007*incision;
+      surface*=1.-incision*.78;
+      rough+=incision*.15;
+    }
+  }else if(finish==2 || finish==3 || finish==4) {
+    float vein=abs(n1.b+.41*n2.z+.16*n3.b);
+    float fissure=(1.-smoothstep(0.,.022,vein))*smoothstep(-.06,.17,n0.g);
+    float lines=noiseAt(vec3(p.x*.18,p.y,p.z*.18),163.).b;
+    height=.00023*lines+.00029*n2.b+.00011*micro+.00084*n1.y-.00078*fissure;
+    rough=.16+.10*n0.b+.09*micro;
+    surface=grain*(1.04+clouds*.43+.15*micro-.43*fissure);
+    if(finish==4){
+      float d=local.y*.91+length(local.xz)*.67+.12*clouds+.18*dot(N,V);
+      vec3 oxide=.5+.5*cos(d*8.8+vec3(0.,2.08,4.18));
+      metal=mix(vec3(.08,.04,.075),vec3(.95,.76,.92),pow(oxide,vec3(1.38)));
+      surface*=.78+.21*lines;
+    }
+  }else{
+    float pits=smoothstep(.21,.48,n2.g+.41*n3.g);
+    float layer=noiseAt(vec3(p.x*.03,p.y,p.z*.03),237.).g;
+    height=.008*n1.r+.0027*n2.r+.0011*n3.r+.00052*n4.r-.002*pits;
+    if(finish==5)height=.0012*layer+.0034*n1.r+.0005*micro;
+    surface=grain*(1.07+clouds*.39+.31*micro-.49*pits);
+    rough=.31+.18*n1.g+.09*n3.r;
+    if(atomic==79||atomic==29) {
+      metal=mix(metal,vec3(.43,.22,.085),.16*pits);
+      surface*=1.02-.27*smoothstep(.21,.52,n0.b+.47*n1.b);
+      rough-=.09;
+    }
+  }
+  float cavity=occlusion(N);
+  N=bump(N,height);
+  vec3 R=reflect(-V,N);
+  float ndv=max(0.,dot(N,V)), ndl=sat(dot(N,L));
+  float vis=visibility(ndl);
+  float ao=mix(.47,1.,vis)*(.93+.14*N.y)*sat(.98+.18*local.y)*cavity;
+  float rim=pow(1.-ndv,5.);
+  vec3 env=studio(R,clamp(rough,.05,.9));
+  vec3 spec=mix(metal,vec3(1.),rim);
+  float gleam=pow(sat(dot(N,normalize(L+V))),mix(210.,22.,rough));
+  color=(spec*env*.71 + pigment*(.082+.23*ndl*vis)+gleam*vis*spec*1.52)*surface*ao;
+  if(finish==1 || finish==11){
+    float sweep=smoothstep(-.57,.75,sin(4.1*position.x-1.5*position.y+.9*R.x+2.6*R.z));
+    color*=mix(.50,1.22,sweep);
+  }
+  if(finish==6)color=pigment*(.18+ndl*vis*.92)*surface*ao+env*.012;
+  if(finish==3){
+    // Tạp thể ở các độ sâu khác nhau trong tinh thể lưu huỳnh.
+    vec3 inside=p+.12*transpose(rotation)*refract(-V,N,.51);
+    vec3 flaws=noiseAt(inside,17.)+.44*noiseAt(inside,76.);
+    float reflection=smoothstep(.2,.4,flaws.g)*(.54+.48*flaws.x);
+    float light=.29+.74*ndl*vis+.28*abs(dot(N,L))+.12*N.y;
+    vec3 through=vec3(1.13,.75,.008)*light*surface;
+    through.g*=clamp(.91+.48*clouds+.12*micro+.14*flaws.x,.37,1.34);
+    vec3 gold=vec3(1.,.78,.26);
+    color=through*ao+env*(.046+rim*.49)+gold*(gleam*vis+reflection*ao*.47);
+  }
+  frag=vec4(film(color),opaque);
+}`;
+  function program(source){
+    const p=gl.createProgram();
+    for(const [type,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,source]]){
+      const s=gl.createShader(type);
+      gl.shaderSource(s,text);gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p,s);gl.deleteShader(s);
+    }
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+    const result={p};
+    for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+      const {name}=gl.getActiveUniform(p,i);
+      result[name]=gl.getUniformLocation(p,name);
+    }
+    return result;
+  }
+  const paint=program(fragment);
+  const shade=program("#version 300 es\nprecision highp float;void main(){}");
+  const framebuffer=gl.createFramebuffer(),shadowSize=1024;
+  const depthMap=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D,depthMap);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,shadowSize,shadowSize,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+  for(const [key,val] of [[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],
+    [gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]){
+    gl.texParameteri(gl.TEXTURE_2D,key,val);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER,framebuffer);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depthMap,0);
+  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error("Không tạo được bản đồ bóng.");
+  gl.activeTexture(gl.TEXTURE3);
+  const sceneDepth=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,sceneDepth);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,shadowSize,shadowSize,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+
+  const random=generator(4512),noise=Uint8Array.from({length:64**3*4},()=>random()*256);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_3D,gl.createTexture());
+  gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,64,64,64,0,gl.RGBA,gl.UNSIGNED_BYTE,noise);
+  gl.generateMipmap(gl.TEXTURE_3D);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  const label=document.createElement("canvas");
+  label.width=label.height=768;
+  const ink=label.getContext("2d");
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.useProgram(paint.p);
+  gl.uniform1i(paint.stone,0);gl.uniform1i(paint.stamp,1);gl.uniform1i(paint.shadows,2);
+  gl.uniform1i(paint.sceneDepth,3);
+  gl.uniform1i(paint.lightPass,0);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.CULL_FACE);
+
+  const attributes=gl.createBuffer(),indices=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,attributes);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);
+  [3,3,1].forEach((size,i)=>{
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i,size,gl.FLOAT,false,28,i*12);
+  });
+  let loaded=null,batches=[];
+  function prepare(sample){
+    const {symbol,meshes,surface,z}=sample;
+    const bottle=surface==="bottle";
+    ink.clearRect(0,0,768,768);
+    ink.textAlign="center";ink.fillStyle="white";
+    ink.font="600 335px Arial";ink.fillText(symbol,384,462);
+    ink.fillRect(222,525,324,5);
+    ink.font="500 92px Arial";ink.fillText("Z = "+z,384,644);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,label);
+    gl.generateMipmap(gl.TEXTURE_2D);
+
+    const vertices=new Float32Array(meshes.reduce((s,g)=>s+g.tint.length*7,0));
+    const triangles=new Uint32Array(meshes.reduce((s,g)=>s+g.faces.length,0));
+    const finish={bar:1,crystal:symbol==="S"?3:2,oxide:4,layers:5,matte:6,disk:11};
+    let n=0,f=0;
+    batches=[];
+    for(const {points,normals,faces,tint,rgb,alpha,part} of meshes){
+      const material=bottle ? (alpha<1?8:part==="mark"?10:part==="liquid"?9:7) : finish[surface]||0;
+      const prev=batches.at(-1);
+      if(!prev||prev.material!==material||String(prev.rgb)!==String(rgb))batches.push({rgb,material,start:f,count:0});
+      batches.at(-1).count+=faces.length;
+      for(let i=0;i<faces.length;i++)triangles[f++]=faces[i]+n;
+      for(let i=0;i<tint.length;i++,n++){
+        for(let a=0;a<3;a++){
+          vertices[7*n+a]=points[3*i+a];
+          vertices[7*n+3+a]=normals[3*i+a];
+        }
+        vertices[7*n+6]=tint[i];
+      }
+    }
+    gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,triangles,gl.STATIC_DRAW);
+    loaded=sample;
+  }
+  function drawBatch(group){
+    gl.drawElements(gl.TRIANGLES,group.count,gl.UNSIGNED_INT,4*group.start);
+  }
+  function render(m,sample,w,h,scale){
+    if(gl.isContextLost())return false;
+    if(loaded!==sample)prepare(sample);
+    if(target.width!==w||target.height!==h){target.width=w;target.height=h}
+    const matrix=[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]];
+    const a=Number($("#azimuth").value)*tau/360;
+    const lights=[cos(a),0,-sin(a),0,1,0,sin(a),0,cos(a)];
+    gl.bindFramebuffer(gl.FRAMEBUFFER,framebuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depthMap,0);
+    gl.viewport(0,0,shadowSize,shadowSize);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(shade.p);
+    gl.uniform1i(shade.lightPass,1);
+    gl.uniformMatrix3fv(shade.rotation,false,matrix);
+    gl.uniformMatrix3fv(shade.lamps,false,lights);
+    for(const b of batches)if(b.material!==8)drawBatch(b);
+    const unit=.89*Math.min(w,h)*scale;
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,sceneDepth,0);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.uniform1i(shade.lightPass,0);
+    gl.uniform2f(shade.size,unit/w,unit/h);
+    for(const b of batches)if(b.material!==8)drawBatch(b);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    gl.viewport(0,0,w,h);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(paint.p);
+    gl.uniformMatrix3fv(paint.rotation,false,matrix);
+    gl.uniformMatrix3fv(paint.lamps,false,lights);
+    gl.uniform2f(paint.size,unit/w,unit/h);
+    gl.uniform2f(paint.viewport,w,h);
+    gl.uniform1i(paint.atomic,sample.z);
+    gl.uniform1f(paint.exposure,1.);
+    function surface(batch){
+      gl.uniform3f(paint.base,...batch.rgb.map(c=>c/255));
+      gl.uniform1i(paint.finish,batch.material);
+      drawBatch(batch);
+    }
+    for(const b of batches)if(b.material!==8)surface(b);
+    if(sample.surface==="bottle"){
+      gl.depthMask(false);
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      for(const side of [gl.FRONT,gl.BACK]){
+        gl.cullFace(side);
+        for(const b of batches)if(b.material===8)surface(b);
+      }
+      gl.disable(gl.BLEND);gl.depthMask(true);
+    }
+    ctx.clearRect(0,0,w,h);
+    // Bóng mềm phía dưới mẫu thay đổi theo hình chiếu.
+    let bottom=0,left=2,right=-2;
+    for(const mesh of sample.meshes){
+      const p=mesh.points;
+      for(let k=0;k<p.length;k+=9){
+        const x=p[k],y=p[k+1],z=p[k+2],d=1-.17*(m[6]*x+m[7]*y+m[8]*z);
+        const sx=(m[0]*x+m[2]*z)/d;
+        bottom=Math.max(bottom,-(m[3]*x+m[4]*y+m[5]*z)/d);
+        left=Math.min(left,sx);right=Math.max(right,sx);
+      }
+    }
+    ctx.save();
+    ctx.translate(w*.5+unit*(left+right)*.25,h*.5+unit*(bottom*.5+.015));
+    ctx.scale(unit*(right-left)*.37,unit*.064);
+    const ground=ctx.createRadialGradient(0,0,0,0,0,1);
+    ground.addColorStop(0,"rgba(0,3,10,.70)");
+    ground.addColorStop(.48,"rgba(0,4,12,.33)");
+    ground.addColorStop(1,"rgba(0,4,12,0)");
+    ctx.fillStyle=ground;
+    ctx.fillRect(-1,-1,2,2);
+    ctx.restore();
+    ctx.drawImage(target,0,0);
+    return true;
+  }
+  return {render,release:()=>{loaded=null}};
+}
+let studio;
+function renderSample(m){
+  if(studio===undefined){
+    try{studio=createStudio()}catch(error){console.warn("Dùng bộ dựng hình dự phòng.",error);studio=null}
+  }
+  if(studio){
+    try{
+      if(studio.render(m,model,canvas.width,canvas.height,zoom)){
+        $("#studioLight").hidden=false;
+        return;
+      }
+    }catch(error){
+      console.warn("Dùng bộ dựng hình dự phòng.",error);
+      studio=null;
+    }
+  }
+  $("#studioLight").hidden=true;
+  specimenFrame(m);
+}
+
+// Bộ đệm độ sâu giữ đúng thứ tự che khuất, kể cả khi không có WebGL.
+function specimenFrame(m) {
+  const {width:w,height:h}=canvas;
+  if(model.image?.width!==w||model.image.height!==h){
+    model.image=ctx.createImageData(w,h);
+    model.depth=new Float32Array(w*h);
+  }
+  const {image,depth}=model,pixels=image.data, unit=.44*Math.min(w,h)*zoom;
+  pixels.fill(0);depth.fill(-10);
+  for(const mesh of model.meshes) {
+    const {points,normals,tint,faces,rgb,shine,alpha}=mesh;
+    const v=mesh.screen??=new Float32Array(tint.length*6);
+    for(let j=0,k=0;j<points.length;j+=3,k+=6){
+      const x=points[j],y=points[j+1],z=points[j+2],a=normals[j],b=normals[j+1],c=normals[j+2];
+      const px=m[0]*x+m[2]*z,py=m[3]*x+m[4]*y+m[5]*z,pz=m[6]*x+m[7]*y+m[8]*z;
+      const s=unit/(1-pz*.19);
+      v[k]=w*.5+s*px;v[k+1]=h*.5-s*py;v[k+2]=pz;
+      const nx=m[0]*a+m[2]*c,ny=m[3]*a+m[4]*b+m[5]*c,nz=m[6]*a+m[7]*b+m[8]*c;
+      const diffuse=Math.max(0,ny*.74-nx*.52+nz*.425);
+      const rim=pow(1-clamp(nz,0,1),3);
+      const rx=2*nx*nz+px*.16,ry=2*ny*nz+py*.16;
+      // Phản xạ của hai dải đèn và nguồn sáng lớn phía trên.
+      const spec=Math.exp(-pow((rx+.58)*5,2)-pow((ry-.33)*1.7,2))+
+        .73*Math.exp(-pow((rx-.78)*10,2)-pow(ry*1.7,2))+
+        .43*Math.exp(-pow((ry-.82)*7,2));
+      const light=(.32+.64*diffuse+.1*ny+shine*(.30*ny+.24*rim+.78*spec))*tint[j/3];
+      const white=shine*(spec*spec*104+rim*47);
+      for(let q=0;q<3;q++)v[k+3+q]=clamp(rgb[q]*light+white,0,255);
+    }
+    for(let j=0;j<faces.length;j+=3){
+      const a=6*faces[j],b=6*faces[j+1],c=6*faces[j+2];
+      const x=v[a],y=v[a+1],bx=v[b]-x,by=v[b+1]-y,cx=v[c]-x,cy=v[c+1]-y;
+      const area=bx*cy-by*cx;
+      if(area>=-.00001) continue;
+      const left=Math.max(0,Math.ceil(x+Math.min(0,bx,cx))),right=Math.min(w-1,Math.floor(x+Math.max(0,bx,cx)));
+      const top=Math.max(0,Math.ceil(y+Math.min(0,by,cy))),bottom=Math.min(h-1,Math.floor(y+Math.max(0,by,cy)));
+      const du=cy/area,dv=-by/area;
+      for(let yy=top;yy<=bottom;yy++){
+        let u=((left-x)*cy-(yy-y)*cx)/area,vv=((yy-y)*bx-(left-x)*by)/area;
+        for(let xx=left;xx<=right;xx++,u+=du,vv+=dv){
+          if(u<0||vv<0||u+vv>1) continue;
+          const t=1-u-vv,i=yy*w+xx,z=t*v[a+2]+u*v[b+2]+vv*v[c+2];
+          if(z<depth[i]) continue;
+          depth[i]=z;
+          const l=i*4;
+          let opacity=alpha;
+          if(alpha<1) {
+            const glint=t*v[a+5]+u*v[b+5]+vv*v[c+5];
+            opacity=clamp(alpha+Math.max(0,glint-170)*.007,alpha,.92);
+          }
+          const underneath=(1-opacity)*pixels[l+3]/255,combined=opacity+underneath;
+          for(let q=0;q<3;q++){
+            const col=t*v[a+3+q]+u*v[b+3+q]+vv*v[c+3+q];
+            pixels[l+q]=(opacity*col+underneath*pixels[l+q])/combined;
+          }
+          pixels[l+3]=255*combined;
+        }
+      }
+    }
+  }
+  ctx.putImageData(image,0,0);
+}
+
+function requestDraw(){
+  if(!frame && viewer.open && model)frame=requestAnimationFrame(draw);
+}
+function draw(time){
+  frame=0;
+  if(!viewer.open||!model)return;
+  if(spinning){
+    if(last && time-last<32){requestDraw();return}
+    yaw+=Math.min(65,time-last)*.00034;last=time;
+  }
+  const width=canvas.clientWidth,height=canvas.clientHeight;
+  if(!width||!height)return;
+  const motion=spinning||touches.size>0;
+  const ratio=mode==="atom" ? Math.min(devicePixelRatio||1,2,1060/Math.max(width,height)) :
+    Math.min(Math.max(devicePixelRatio||1,motion?1.25:2),3,
+      (studio===null ? (motion?850:1536) : (motion?1440:2304))/Math.max(width,height));
+  const w=Math.round(width*ratio),h=Math.round(height*ratio);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  if(mode==="atom")atomFrame(rotation());else renderSample(rotation());
+  if(spinning)requestDraw();
+}
+new ResizeObserver(requestDraw).observe(canvas);
+function setZoom(value) {
+  zoom=clamp(value,.55,4);
+  $("#zoomLabel").textContent=Math.round(zoom*100)+"%";
+  $("#zoomOut").disabled=zoom<=.55;
+  $("#zoomIn").disabled=zoom>=4;
+  requestDraw();
+}
+function home(){
+  const surface=model?.surface;
+  yaw=mode==="atom"? .45:surface==="bottle"?-.12:surface==="oxide"?-.71:-.42;
+  pitch=mode==="atom"?-.25:surface==="disk"? .89:surface==="bar"? .66:
+    surface==="oxide"? .62:element.phase==="Rắn"? .30:.13;
+  setZoom(1);
+}
+function enlarge(on){
+  viewer.classList.toggle("expanded",on);
+  changeIcon("#largeScene",on?"shrink":"expand",on?"Thu gọn mô hình":"Mở rộng mô hình");
+  $("#largeScene").setAttribute("aria-pressed",String(on));
+  viewer.scrollTop=0;
+  requestDraw();
+}
+$("#largeScene").onclick=()=>enlarge(!viewer.classList.contains("expanded"));
+$("#azimuth").oninput=()=>{
+  $("#lightAngle").textContent=$("#azimuth").value+"°";
+  spin(false);
+};
+function spin(value){
+  spinning=value;
+  $("#spin").setAttribute("aria-pressed",String(value));
+  $("#spin").innerHTML=value ? icon("pause")+"Dừng xoay" : icon("play")+"Tự xoay";
+  last=0;
+  requestDraw();
+}
+function showLayer(){
+  const sub=layer.value;
+  const labels=["s hình cầu","p với hai thùy","d với hai thùy và một vành","f với nhiều thùy"];
+  $("#cloudNote").textContent=sub==="core" ? "Các hạt được sắp xếp minh họa trong hạt nhân của đồng vị này." :
+    sub==="all" ? "Đám mây cho thấy vùng có thể gặp electron, lấy trung bình theo hướng. Mỗi chấm là một vị trí lấy mẫu." :
+    "Một orbital "+labels["spdf".indexOf(sub[1])]+". Các chấm biểu diễn phân bố xác suất gần đúng theo mô hình hiđrô.";
+  model=makeAtom(element,sub);
+  canvas.setAttribute("aria-label",element.vi+" · "+layer.selectedOptions[0].textContent);
+  home();
+}
+function display(which) {
+  mode=which;
+  const e=element, atom=mode==="atom", look=appearance(e);
+  $("#viewTitle").textContent=e.symbol+" · "+e.vi+" · 3D";
+  $("#viewPrev").disabled=$("#viewNext").disabled=matches.length<2;
+  $("#viewAtom").setAttribute("aria-pressed",String(atom));
+  $("#viewSample").setAttribute("aria-pressed",String(!atom));
+  $("#atomReadout").hidden=!atom;
+  $("#sampleReadout").hidden=atom;
+  $("#noSpecimen").hidden=atom||!!look;
+  canvas.hidden=$(".viewButtons").hidden=$("#largeScene").hidden=$("#viewHint").hidden=!atom&&!look;
+  if(!atom&&!look)enlarge(false);
+  $("#studioLight").hidden=atom||!look||!studio;
+  $(".viewStage").style.minHeight=canvas.hidden ? "260px" : "";
+  touches.clear();
+  if(atom){
+    const A=massNumber(e);
+    $("#nuclide").textContent="Đồng vị "+e.symbol+"-"+A;
+    $("#protons").textContent=e.z;
+    $("#neutrons").textContent=A-e.z;
+    $("#electrons").textContent=e.z;
+    layer.replaceChildren(new Option("Đám mây electron","all"),new Option("Chỉ hạt nhân","core"));
+    for(const sub of subshells(e)) layer.add(new Option(sub.name+" · "+sub.count+" electron",sub.name));
+    showLayer();
+  }else{
+    $("#noSpecimen b").textContent=e.symbol;
+    $("#sampleTitle").textContent=look?look[0]:e.vi;
+    $("#sampleText").textContent=look ? look[1] :
+      "Nguyên tố này rất khó tích lũy thành mẫu đủ lớn để quan sát. Hãy chọn Nguyên tử để xem cấu tạo minh họa.";
+    $("#sampleNote").textContent=look ? "Mẫu 3D minh họa ở 25 °C. Hình dạng và màu sắc gần đúng, không theo tỉ lệ thực." : "";
+    canvas.setAttribute("aria-label","Mẫu vật 3D · "+e.vi);
+    model=look ? specimen(e,look) : null;
+    home();
+  }
+  viewer.scrollTop=0;
+  $(".inspector").scrollTop=0;
+  requestDraw();
+}
+$("#open3d").onclick=()=>{
+  element=elements[selected-1];
+  viewer.showModal();
+  spin(!paused&&!motionQuery.matches);
+  display(mode);
+};
+function step(delta) {
+  if(matches.length<=1)return;
+  element=matches[(matches.indexOf(element)+delta+matches.length)%matches.length];
+  display(mode);
+}
+$("#viewPrev").onclick=()=>step(-1);
+$("#viewNext").onclick=()=>step(1);
+$("#viewAtom").onclick=()=>display("atom");
+$("#viewSample").onclick=()=>display("sample");
+layer.onchange=showLayer;
+$("#spin").onclick=()=>spin(!spinning);
+$("#home3d").onclick=()=>{
+  if(mode==="sample"){
+    $("#azimuth").value=0;
+    $("#lightAngle").textContent="0°";
+  }
+  spin(false);home();
+};
+$("#zoomOut").onclick=()=>setZoom(zoom/1.25);
+$("#zoomIn").onclick=()=>setZoom(zoom*1.25);
+canvas.onwheel=event=>{
+  event.preventDefault();
+  setZoom(zoom*Math.exp(-clamp(event.deltaY*.0015,-.4,.4)));
+};
+function distance(){
+  const [a,b]=touches.values();
+  return Math.hypot(a.x-b.x,a.y-b.y);
+}
+canvas.onpointerdown=event=>{
+  if(event.button!==0 || touches.size>=2)return;
+  spin(false);
+  canvas.setPointerCapture(event.pointerId);
+  touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+};
+canvas.onpointermove=event=>{
+  const old=touches.get(event.pointerId);
+  if(!old)return;
+  const before=touches.size===2?distance():0;
+  const x=event.clientX,y=event.clientY;
+  touches.set(event.pointerId,{x,y});
+  if(before>0) setZoom(zoom*distance()/before);
+  else{
+    yaw+=(x-old.x)*.012;
+    pitch+=(y-old.y)*.012;
+    requestDraw();
+  }
+};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=event=>{
+  if(touches.delete(event.pointerId))requestDraw();
+};
+canvas.onkeydown=event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey)return;
+  switch(event.key){
+    case "ArrowLeft": yaw-=.16;break;
+    case "ArrowRight": yaw+=.16;break;
+    case "ArrowUp": pitch-=.16;break;
+    case "ArrowDown": pitch+=.16;break;
+    case "-":setZoom(zoom/1.25);break;
+    case "=":case "+":setZoom(zoom*1.25);break;
+    case "Home":home();break;
+    default:return;
+  }
+  event.preventDefault();spin(false);
+};
+viewer.addEventListener("close",()=>{
+  if(viewer.open)return;
+  enlarge(false);
+  cancelAnimationFrame(frame);frame=0;model=null;touches.clear();studio?.release();
+  if(details.open && element && element.z!==selected)openDetails(element);
+});
 })();
 </script>
 </body>

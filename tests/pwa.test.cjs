@@ -84,6 +84,43 @@ test("Cài đặt, ngoại tuyến, xoay màn hình và nâng cấp",async t=>{
   await page.fill("#query","Fe");
   await page.press("#query","Enter");
   await page.waitForSelector("#details[open]");
+  await page.click("#open3d");
+  assert.match(await page.textContent("#nuclide"),/Fe-56/);
+  assert.equal(await page.textContent("#neutrons"),"30");
+  await page.selectOption("#layer3d","3d");
+  await page.click("#zoomIn");
+  assert.equal(await page.textContent("#zoomLabel"),"125%");
+  await page.click("#home3d");
+  await page.click("#viewSample");
+  const scene=page.locator("#scene");
+  assert.equal(await page.textContent("#sampleTitle"),"Sắt kim loại");
+  await page.waitForFunction(()=>{
+    const c=document.querySelector("#scene");
+    return c.getContext("2d").getImageData(c.width/2,c.height/2,1,1).data[3]>0;
+  });
+  if(await page.isVisible("#azimuth")){
+    const original=await scene.evaluate(c=>c.toDataURL());
+    await page.fill("#azimuth","60");
+    assert.equal(await page.textContent("#lightAngle"),"60°");
+    await page.waitForFunction(value=>document.querySelector("#scene").toDataURL()!==value,original);
+    await page.click("#home3d");
+    assert.equal(await page.textContent("#lightAngle"),"0°");
+  }
+  await page.click("#largeScene");
+  assert.equal(await page.getAttribute("#largeScene","aria-pressed"),"true");
+  assert.ok(await page.isHidden("#sampleReadout"));
+  await page.click("#largeScene");
+  assert.ok(await page.isVisible("#sampleReadout"));
+  const before=await scene.evaluate(canvas=>canvas.toDataURL());
+  await scene.press("ArrowRight");
+  await page.waitForFunction(value=>document.querySelector("#scene").toDataURL()!==value,before);
+  await page.click("#viewNext");
+  assert.match(await page.textContent("#viewTitle"),/^Co /);
+  await page.click("#viewPrev");
+  await page.click("#viewAtom");
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("#viewer",{state:"hidden"});
+  assert.ok(await page.isVisible("#details"));
   await page.keyboard.press("Escape");
   await page.click("#balanceBtn");
   await page.fill("#equation","Fe + O2 -> Fe2O3");
