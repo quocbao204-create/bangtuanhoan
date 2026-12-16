@@ -1,7 +1,7 @@
 "use strict";
 
 // Tăng VERSION khi phát hành để trình duyệt tải trọn bộ tài nguyên mới.
-const VERSION = "1.2.0";
+const VERSION = "1.2.1";
 const BASE = self.registration.scope;
 const PREFIX = "bang-tuan-hoan:" + BASE + ":";
 const CACHE = PREFIX + VERSION;

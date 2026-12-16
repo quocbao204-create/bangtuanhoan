@@ -63,6 +63,27 @@ test("Cài đặt, ngoại tuyến, xoay màn hình và nâng cấp",async t=>{
     return (await cache.keys()).map(r=>new URL(r.url).pathname).sort();
   });
   assert.deepEqual(cached,["/","/manifest.json",...Array.from(icons.keys(),i=>"/"+i)].sort());
+  // Tab Chrome đã có ứng dụng hoặc chưa nhận được lời nhắc cài đặt.
+  const tab=await context.newPage();
+  await tab.addInitScript(()=>{
+    window.addEventListener("beforeinstallprompt",event=>{
+      if (!event.isTrusted) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    });
+  });
+  await tab.goto(url);
+  assert.ok(await tab.isHidden("#installBtn"));
+  await tab.click("#guide");
+  assert.ok(await tab.isVisible("#desktopInstallHelp"));
+  assert.match(await tab.textContent("#desktopInstallHelp"),/Mở trong ứng dụng/);
+  await tab.keyboard.press("Escape");
+  await tab.evaluate(()=>window.dispatchEvent(new Event("beforeinstallprompt")));
+  assert.ok(await tab.isVisible("#installBtn"));
+  await tab.click("#installBtn");
+  assert.ok(await tab.isVisible("#installGuide"));
+  assert.match(await tab.textContent("#installHint"),/Mở trong ứng dụng/);
+  await tab.close();
   await page.evaluate(()=>{
     const event=new Event("beforeinstallprompt",{cancelable:true});
     event.prompt=()=>window.promptShown=true;
@@ -71,6 +92,10 @@ test("Cài đặt, ngoại tuyến, xoay màn hình và nâng cấp",async t=>{
   });
   await page.click("#installBtn");
   assert.equal(await page.evaluate(()=>window.promptShown),true);
+  assert.ok(await page.isHidden("#installBtn"));
+  assert.ok(await page.isHidden("#installGuide"));
+  await page.evaluate(()=>window.dispatchEvent(new Event("beforeinstallprompt")));
+  assert.ok(await page.isVisible("#installBtn"));
   await page.evaluate(()=>window.dispatchEvent(new Event("appinstalled")));
   assert.ok(await page.isHidden("#installBtn"));
   await page.close();

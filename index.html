@@ -708,6 +708,7 @@ dialog{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-ri
     <div id="appStatus">
       <strong>Bảng tuần hoàn hóa học</strong>
       <p id="offlineStatus" role="status">Đang kiểm tra dữ liệu ngoại tuyến…</p>
+      <p id="desktopInstallHelp" hidden>Nếu thấy <strong>Mở trong ứng dụng</strong> ở bên phải thanh địa chỉ, hãy chọn nút đó để mở bảng tuần hoàn. Nếu chưa cài, hãy tìm biểu tượng cài đặt trên thanh địa chỉ hoặc tùy chọn cài đặt trong menu trình duyệt.</p>
       <button id="checkUpdate" hidden>Kiểm tra cập nhật</button>
     </div>
     <p>Chọn <strong>Việt</strong> hoặc <strong>Anh</strong> để đổi tên trên bảng. Chọn tính chất trong ô <strong>Phân loại</strong> để tô màu theo thang từ thấp đến cao. Số cuối mỗi ô khi đó là giá trị của tính chất đã chọn.</p>
@@ -1710,17 +1711,21 @@ setTheme(prefs.light===true);
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const android = /Android/i.test(navigator.userAgent);
-  const windows = /Windows/i.test(navigator.userAgent);
   const secure = isSecureContext && /^https?:$/.test(location.protocol);
+  const desktop = secure && !ios && !android;
+  const desktopHelp = $("#desktopInstallHelp");
   let promptEvent = null, installed = false;
 
   function updateButton() {
-    install.hidden = installed || standalone.matches || navigator.standalone === true;
+    const inApp = standalone.matches || navigator.standalone === true;
+    install.hidden = inApp || installed || (desktop && !promptEvent);
+    desktopHelp.hidden = inApp || !desktop || !!promptEvent;
   }
   updateButton();
   standalone.addEventListener("change",updateButton);
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
+    installed = false;
     promptEvent = event;
     updateButton();
   });
@@ -1734,19 +1739,23 @@ setTheme(prefs.light===true);
     if (promptEvent && !ios) {
       const prompt = promptEvent;
       promptEvent = null;
+      updateButton();
       try {
         await prompt.prompt();
         await prompt.userChoice;
         return;
-      } catch { /* Hiển thị cách cài thủ công khi trình duyệt từ chối. */ }
+      } catch {
+        if (installed || standalone.matches) return;
+      }
+    } else if (desktop) {
+      return;
     }
     $("#iosGuide").hidden = !secure || !ios;
     $("#installHint").hidden = secure && ios;
     $("#installHint").textContent = !secure ?
       "Hãy mở bản web qua HTTPS hoặc localhost để cài đặt ứng dụng. Bạn vẫn có thể tra cứu bằng tệp HTML này." :
-      android ? "Mở trang trong Chrome. Trong menu ⋮, chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính, sau đó chọn Cài đặt." :
-      windows ? "Mở trang bằng Edge hoặc Chrome, chọn biểu tượng cài đặt trên thanh địa chỉ hoặc tìm mục cài đặt ứng dụng trong menu trình duyệt." :
-      "Tìm tùy chọn cài đặt trong menu của trình duyệt. Nếu chưa thấy, hãy mở trang bằng Chrome hoặc Edge.";
+      android ? "Trong menu ⋮ của Chrome, chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính. Nếu đã cài, hãy mở Bảng tuần hoàn từ danh sách ứng dụng." :
+      desktopHelp.textContent;
     guide.showModal();
   };
 

@@ -25,7 +25,7 @@ Sau khi triển khai, mở địa chỉ HTTPS của trang. Để thử tại má
 ## Cài đặt và dùng ngoại tuyến
 
 1. Mở trang khi có mạng. Trong mục **?**, chờ thông báo **Đã lưu dữ liệu**.
-2. Trên Windows hoặc Android, chọn **Cài đặt ứng dụng**. Trên màn hình hẹp, nút này có hình mũi tên tải xuống cạnh nút đổi giao diện. Xác nhận trong trình duyệt hoặc làm theo hướng dẫn nếu trình duyệt chưa đưa ra lời nhắc.
+2. Nếu Chrome hiện **Mở trong ứng dụng** bên phải thanh địa chỉ, chọn nút đó để mở ứng dụng đã cài. Trên máy tính, nút **Cài đặt ứng dụng** của trang chỉ hiện khi trình duyệt sẵn sàng cài. Nếu chưa thấy nút này, xem hướng dẫn trong mục **?**. Trên Android, chọn **Cài đặt ứng dụng** hoặc biểu tượng mũi tên tải xuống cạnh nút đổi giao diện.
 3. Trên iPhone và iPad, mở trang bằng Safari, chọn **Chia sẻ** rồi **Thêm vào Màn hình chính**. Bật **Mở dưới dạng ứng dụng web** nếu có rồi chọn **Thêm**. Xem [hướng dẫn của Apple](https://support.apple.com/vi-vn/guide/iphone/iphea86e5236/ios).
 4. Mở ứng dụng từ biểu tượng mới khi còn mạng và kiểm tra trạng thái trong **?**. Trình duyệt và ứng dụng đã cài có thể dùng vùng lưu trữ riêng. Thử ngắt mạng, đóng rồi mở lại và tìm Fe.
 
